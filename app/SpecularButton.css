@@ -1,0 +1,37 @@
+.specular-button{
+  --sb-radius:18px;
+  --sb-tint:#fff;
+  --sb-tint-opacity:0;
+  --sb-blur:0px;
+  --sb-text-color:#f5f5f5;
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  margin:0;
+  color:var(--sb-text-color);
+  background:color-mix(in srgb,var(--sb-tint) calc(var(--sb-tint-opacity) * 100%),transparent);
+  border-radius:var(--sb-radius);
+  -webkit-backdrop-filter:blur(var(--sb-blur));
+  backdrop-filter:blur(var(--sb-blur));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 8px 24px rgba(0,0,0,.25);
+  isolation:isolate;
+  outline:none;
+  transition:background-color .25s ease,color .25s ease,transform .15s ease;
+}
+button.specular-button{border:0;font:inherit;cursor:pointer}
+.specular-button:active{transform:scale(.97)}
+.specular-button:focus-visible{outline:2px solid color-mix(in srgb,var(--sb-text-color) 60%,transparent);outline-offset:3px}
+.specular-button[aria-disabled="true"],.specular-button:disabled{opacity:.55;cursor:default}
+.specular-button--sm{font-size:.85rem;padding:10px 22px}
+.specular-button--md{font-size:1rem;padding:14px 30px}
+.specular-button--lg{font-size:1.15rem;padding:18px 40px}
+.specular-button__fx{position:absolute!important;inset:-20px!important;z-index:1!important;display:block!important;padding:0!important;border:0!important;pointer-events:none}
+.specular-button__fx canvas{display:block;width:100%;height:100%}
+.specular-button__label{position:relative!important;inset:auto!important;z-index:2!important;padding:0!important;border:0!important;color:inherit!important;font:inherit!important;letter-spacing:inherit!important}
+.specular-tag{flex:0 0 auto;width:max-content;padding:7px 10px;font-size:clamp(9px,.68vw,12px);font-weight:400;line-height:1;letter-spacing:.02em;box-shadow:none;cursor:default;overflow:hidden}
+.specular-tag--css{color:#fcca73;border:1px solid rgba(255,217,143,.34);border-radius:4px;background:rgba(252,202,115,.025)}
+.specular-tag--css::before{content:"";position:absolute;z-index:1;inset:-80% -45%;pointer-events:none;background:linear-gradient(110deg,transparent 38%,rgba(255,230,178,.72) 49%,transparent 60%);transform:translateX(-70%) rotate(8deg);opacity:0;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .18s ease}
+.specular-tag--css:hover::before{transform:translateX(70%) rotate(8deg);opacity:1}
+.specular-tag:active{transform:none}
+@media(prefers-reduced-motion:reduce){.specular-button{transition:none}}
