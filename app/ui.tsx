@@ -21,7 +21,7 @@ export function GlobalNav({ solid = false }: { solid?: boolean }) {
             <div className="nav-dropdown" aria-label="项目分类">
               <Link href="/projects/xiaomaibu">二维动画方向</Link>
               <Link href="/projects/cg-series">国漫 CG 方向</Link>
-              <Link href="/projects/live-action">仿真人方向</Link>
+              <Link href="/projects/live-action">国内仿真人方向</Link>
               <Link href="/projects/huichunyiguan">漫剧游戏方向</Link>
             </div>
           </div>
